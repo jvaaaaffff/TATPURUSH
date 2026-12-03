@@ -18,7 +18,8 @@ export function BulkMessageModal({
 }: BulkMessageModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [companyCountry, setCompanyCountry] = useState('');
+  const [company, setCompany] = useState('');
+  const [country, setCountry] = useState('');
   const [orderType, setOrderType] = useState('Bulk Ayurvedic Tablets & Capsules');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +69,7 @@ export function BulkMessageModal({
       const result = await submitBulkInquiry({
         name: name.trim(),
         email: email.trim(),
-        companyCountry: companyCountry.trim(),
+        companyCountry: [company.trim(), country.trim()].filter(Boolean).join(', '),
         orderType,
         message: message.trim(),
       });
@@ -87,7 +88,8 @@ export function BulkMessageModal({
   const handleResetAndClose = () => {
     setName('');
     setEmail('');
-    setCompanyCountry('');
+    setCompany('');
+    setCountry('');
     setMessage('');
     setSentTicket(null);
     setError(null);
@@ -104,17 +106,17 @@ export function BulkMessageModal({
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-md w-full p-gutter-lg shadow-xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-xl flex flex-col gap-gutter-md max-h-[92dvh] overflow-y-auto">
         <div className="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
           <div>
             <span className="font-mono text-mono-sm text-accent uppercase">
-              Direct Export Desk
+              TATPURUSH · EXPORT DESK
             </span>
             <h2
               id="bulk-message-title"
               className="font-headline text-headline-sm text-light-primary mt-0.5"
             >
-              Bulk Order Inquiry
+              Send a new message
             </h2>
           </div>
           <button
@@ -153,104 +155,115 @@ export function BulkMessageModal({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              Message our export specialists directly for container loads, custom formulations, private-label OEM, or country-specific compliance certificates.
+          <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
+            <p className="rounded-lg bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant">
+              Tell us what products or support you need. Our export team will reply to your work email.
             </p>
 
-            <div>
-              <label
-                htmlFor="bulk-name"
-                className="block font-label text-label-md text-light-on-surface mb-1"
-              >
-                Your Name *
-              </label>
-              <input
-                id="bulk-name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Full name"
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="bulk-email"
-                className="block font-label text-label-md text-light-on-surface mb-1"
-              >
-                Business Email *
-              </label>
-              <input
-                id="bulk-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@company.com"
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label
-                  htmlFor="bulk-company"
-                  className="block font-label text-label-md text-light-on-surface mb-1"
-                >
-                  Company &amp; Country
-                </label>
-                <input
-                  id="bulk-company"
-                  type="text"
-                  value={companyCountry}
-                  onChange={(e) => setCompanyCountry(e.target.value)}
-                  placeholder="e.g., Vitalis GmbH, Germany"
-                  className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-                />
+            <fieldset className="flex flex-col gap-3">
+              <legend className="font-headline text-title-md text-light-primary">
+                Your details
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="bulk-name" className="font-label text-label-md text-light-on-surface">
+                    Your name <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="bulk-name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Full name"
+                    className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="bulk-email" className="font-label text-label-md text-light-on-surface">
+                    Work email <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="bulk-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                  />
+                </div>
               </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="bulk-company" className="font-label text-label-md text-light-on-surface">
+                    Company <span className="font-body text-body-sm text-light-secondary">(optional)</span>
+                  </label>
+                  <input
+                    id="bulk-company"
+                    type="text"
+                    autoComplete="organization"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    placeholder="Company or organization"
+                    className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="bulk-country" className="font-label text-label-md text-light-on-surface">
+                    Your country <span className="font-body text-body-sm text-light-secondary">(optional)</span>
+                  </label>
+                  <input
+                    id="bulk-country"
+                    type="text"
+                    autoComplete="country-name"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder="Country"
+                    className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                  />
+                </div>
+              </div>
+            </fieldset>
 
-              <div>
-                <label
-                  htmlFor="bulk-type"
-                  className="block font-label text-label-md text-light-on-surface mb-1"
-                >
-                  Product Division
+            <fieldset className="flex flex-col gap-3 border-t border-light-outline-variant pt-gutter-md">
+              <legend className="font-headline text-title-md text-light-primary">
+                What can we help with?
+              </legend>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="bulk-type" className="font-label text-label-md text-light-on-surface">
+                  Product or inquiry type
                 </label>
                 <select
                   id="bulk-type"
                   value={orderType}
                   onChange={(e) => setOrderType(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
+                  className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary"
                 >
                   <option value="Bulk Ayurvedic Tablets & Capsules">Tablets &amp; Capsules</option>
                   <option value="Raw Ayurvedic Herbs & Churnas">Raw Herbs &amp; Churnas</option>
-                  <option value="Standardized Bulk Extracts (25kg Drums)">Bulk Extracts (25kg Drums)</option>
+                  <option value="Standardized Bulk Extracts (25kg Drums)">Bulk Extracts</option>
                   <option value="Herbal Syrups & Tonics">Herbal Syrups</option>
-                  <option value="Private Label OEM & Country Certificates">OEM &amp; Export Certificates</option>
+                  <option value="Private Label OEM & Country Certificates">Private Label or Export Documents</option>
                 </select>
               </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="bulk-message"
-                className="block font-label text-label-md text-light-on-surface mb-1"
-              >
-                Order Volume &amp; Requirements *
-              </label>
-              <textarea
-                id="bulk-message"
-                rows={4}
-                required
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share required SKUs, estimated order quantity (bottles / kg), destination port, and required certificates (WHO-GMP, Halal, Organic, etc.)..."
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary resize-y"
-              />
-            </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="bulk-message" className="font-label text-label-md text-light-on-surface">
+                  Your message <span className="text-accent">*</span>
+                </label>
+                <textarea
+                  id="bulk-message"
+                  rows={5}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell us which products you’re interested in, approximate quantities, destination, or any questions. It’s okay if you’re still deciding."
+                  className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary resize-y"
+                />
+              </div>
+            </fieldset>
 
             {error && (
               <p
@@ -272,11 +285,11 @@ export function BulkMessageModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90 disabled:opacity-60 transition-opacity flex items-center justify-center gap-2 cursor-pointer mt-1"
+              className="w-full min-h-12 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90 disabled:opacity-60 transition-opacity flex items-center justify-center gap-2 cursor-pointer mt-1"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               <span>
-                {isSubmitting ? 'Sending Inquiry...' : 'Send Bulk Order Message'}
+                {isSubmitting ? 'Sending your message...' : 'Send message'}
               </span>
             </button>
           </form>

@@ -436,7 +436,7 @@ export function GlobalTradeAnimation({
               </p>
             )}
             {!mapData && !mapError && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/70">
+              <div className="absolute inset-0 z-10 flex items-center justify-center">
                 <BrandLoadingIndicator
                   label="Loading export map"
                   customLogoUrl={customLogoUrl}

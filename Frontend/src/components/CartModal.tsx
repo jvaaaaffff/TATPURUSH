@@ -105,17 +105,20 @@ export function CartModal({
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-lg w-full p-gutter-lg shadow-xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+      <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-xl flex flex-col gap-gutter-md max-h-[92dvh] overflow-y-auto">
+        <div className="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-gutter-sm">
           <div>
+            <span className="font-mono text-mono-sm text-accent uppercase">
+              TATPURUSH · EXPORT DESK
+            </span>
             <h2
               id="cart-modal-title"
-              className="font-headline text-headline-sm text-light-primary"
+              className="font-headline text-headline-sm text-light-primary mt-1"
             >
-              Export Quotation Request
+              Request a quotation
             </h2>
-            <p className="font-mono text-mono-sm text-light-secondary">
-              WHO-GMP · Proforma Invoice &amp; FOB / CIF Pricing
+            <p className="font-body text-body-sm text-light-on-surface-variant mt-1">
+              Review your products, then tell us where to send your quote.
             </p>
           </div>
           <button
@@ -159,9 +162,22 @@ export function CartModal({
         ) : (
           <>
             <div className="flex flex-col gap-gutter-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-headline text-title-md text-light-primary">
+                    Products in your request
+                  </h3>
+                  <p className="font-body text-body-sm text-light-secondary">
+                    Adjust the number of minimum-order lots as needed.
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-light-surface-container px-3 py-1 font-mono text-mono-sm text-light-secondary">
+                  {items.length} {items.length === 1 ? 'product' : 'products'}
+                </span>
+              </div>
               {items.length === 0 ? (
-                <p className="font-body text-body-md text-light-on-surface-variant py-gutter-xs">
-                  No products selected yet. Click &ldquo;Get Quotation&rdquo; on any formulation to include its MOQ in this quotation request, or submit a general export inquiry below.
+                <p className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant">
+                  No products added yet. You can still send a general quotation request, or close this window and add products from the catalog.
                 </p>
               ) : (
                 items.map((item) => (
@@ -215,64 +231,108 @@ export function CartModal({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md"
+              className="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-md"
               noValidate
             >
-              <div className="flex items-center justify-between gap-2 pb-1">
-                <div className="flex items-center gap-1 p-1 bg-light-surface-container rounded-lg">
-                  {(['FOB', 'CIF', 'EXW'] as const).map((term) => (
-                    <button
+              <fieldset className="flex flex-col gap-3">
+                <legend className="font-headline text-title-md text-light-primary">
+                  Your contact details
+                </legend>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="quote-company" className="font-label text-label-md text-light-on-surface">
+                      Company or distributor <span className="text-accent">*</span>
+                    </label>
+                    <input
+                      id="quote-company"
+                      type="text"
+                      autoComplete="organization"
+                      required
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Your company name"
+                      className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="quote-email" className="font-label text-label-md text-light-on-surface">
+                      Work email <span className="text-accent">*</span>
+                    </label>
+                    <input
+                      id="quote-email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="quote-country" className="font-label text-label-md text-light-on-surface">
+                    Ship-to country <span className="text-accent">*</span>
+                  </label>
+                  <input
+                    id="quote-country"
+                    type="text"
+                    autoComplete="country-name"
+                    required
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder="Country where the order will be delivered"
+                    className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
+                  />
+                </div>
+              </fieldset>
+
+              <fieldset className="flex flex-col gap-3 border-t border-light-outline-variant pt-gutter-md">
+                <legend className="font-headline text-title-md text-light-primary">
+                  Delivery and branding
+                </legend>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {([
+                    ['FOB', 'You arrange shipping'],
+                    ['CIF', 'Shipping included'],
+                    ['EXW', 'You arrange pickup'],
+                  ] as const).map(([term, description]) => (
+                    <label
                       key={term}
-                      type="button"
-                      onClick={() => setIncoterm(term)}
-                      className={`px-3 py-1 rounded-md font-mono text-mono-sm transition-colors whitespace-nowrap shrink-0 ${
+                      className={`flex items-start gap-2 rounded-lg border p-3 cursor-pointer transition-colors ${
                         incoterm === term
-                          ? 'bg-light-surface-container-lowest text-light-primary shadow-sm'
-                          : 'text-light-on-surface-variant hover:text-light-primary'
+                          ? 'border-light-primary bg-light-secondary-container/40'
+                          : 'border-light-outline-variant bg-light-surface hover:border-light-primary'
                       }`}
                     >
-                      {term}
-                    </button>
+                      <input
+                        type="radio"
+                        name="quote-incoterm"
+                        value={term}
+                        checked={incoterm === term}
+                        onChange={() => setIncoterm(term)}
+                        className="mt-1 accent-[#005b82]"
+                      />
+                      <span className="flex flex-col">
+                        <span className="font-label text-label-md text-light-primary">{term}</span>
+                        <span className="font-body text-body-sm text-light-secondary">{description}</span>
+                      </span>
+                    </label>
                   ))}
                 </div>
-                <label className="flex items-center gap-2 text-body-sm text-light-on-surface-variant cursor-pointer select-none">
+                <label className="flex items-start gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={privateLabel}
                     onChange={(e) => setPrivateLabel(e.target.checked)}
-                    className="rounded border-light-outline-variant text-light-primary focus:ring-accent"
+                    className="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-accent"
                   />
-                  <span>Private Label OEM</span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="font-label text-label-md text-light-primary">I’m interested in private-label branding</span>
+                    <span className="font-body text-body-sm text-light-secondary">We’ll include custom packaging options in the quote.</span>
+                  </span>
                 </label>
-              </div>
-
-              <input
-                type="text"
-                required
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Company / Distributor Name"
-                aria-label="Company or Distributor Name"
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-              />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Business Email"
-                aria-label="Business Email"
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-              />
-              <input
-                type="text"
-                required
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-                placeholder="Destination Country"
-                aria-label="Destination Country"
-                className="w-full px-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:outline-none focus:border-light-primary"
-              />
+              </fieldset>
 
               {formError && (
                 <p
@@ -294,10 +354,13 @@ export function CartModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90 disabled:opacity-60 transition-opacity mt-1 cursor-pointer"
+                className="w-full min-h-12 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90 disabled:opacity-60 transition-opacity mt-1 cursor-pointer"
               >
-                {isSubmitting ? 'Submitting Quotation Request...' : 'Request Export Quotation'}
+                {isSubmitting ? 'Sending your request...' : 'Send quotation request'}
               </button>
+              <p className="text-center font-body text-body-sm text-light-secondary">
+                Required fields are marked <span className="text-accent">*</span>. We’ll reply to your work email.
+              </p>
             </form>
           </>
         )}

@@ -34,17 +34,15 @@ export function BrandSplashLoader({
     <div
       role="status"
       aria-label="Loading TATPURUSH"
-      className={`fixed inset-0 z-[100] bg-white text-light-primary flex flex-col items-center justify-center px-6 transition-opacity duration-200 ease-out ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center pointer-events-none transition-opacity duration-200 ease-out ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="flex flex-col items-center gap-6 anim-logo-pulse">
-        <BrandLogo customLogoUrl={customLogoUrl} size="lg" />
-
-        <div className="w-52 sm:w-64 h-1 rounded-full bg-light-surface-container-highest overflow-hidden">
-          <div className="h-full bg-[#0095DA] rounded-full anim-logo-progress" />
-        </div>
-      </div>
+      <BrandLogo
+        customLogoUrl={customLogoUrl}
+        size="lg"
+        className="anim-logo-pulse"
+      />
     </div>
   );
 }
