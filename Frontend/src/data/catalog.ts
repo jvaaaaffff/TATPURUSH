@@ -4,6 +4,8 @@ import heroSceneTwo from '../assets/images/hero_ayurvedic_reel_two_1796184383370
 import brandStabilityFacility from '../assets/images/brand_stability_facility_1796184385383.webp';
 import wellnessRangeShowcase from '../assets/images/wellness_range_showcase_1796184384332.webp';
 
+export { LIQUIDS_AND_EXTRACTS } from './liquidsAndExtracts';
+
 export interface FormulationItem {
   id: string;
   name: string;
@@ -73,54 +75,3 @@ export const CAPSULES_FORMULATIONS: FormulationItem[] =
   TATPURUSH_WELLNESS_PRODUCTS.filter((p) => p.format === 'Capsules').map(
     toFormulationItem
   );
-
-export const LIQUIDS_AND_EXTRACTS: FormulationItem[] = [
-  {
-    id: 'liq-tulsi-syrup',
-    name: 'Tulsi & Ginger Herbal Syrup',
-    cartName: 'Tulsi & Ginger Herbal Syrup',
-    moq: '1,000 Bottles',
-    shortDesc: 'Sugar-free respiratory tonic in amber PET with measuring cap.',
-    division: 'liquids',
-    botanicalName: 'Ocimum tenuiflorum & Zingiber officinale',
-    standardization: 'Aqueous Decoction 10:1 · Sugar-Free Base',
-    packaging: '200ml Amber PET Bottle with Graduated Measuring Cap',
-    hsCode: '3004.9019',
-    shelfLife: '24 Months',
-    certifications: ['WHO-GMP', 'AYUSH', 'ISO 22000'],
-    imageUrl: DIVISION_IMAGES.syrup,
-    imageAlt: 'TATPURUSH Tulsi and Ginger Herbal Syrup',
-  },
-  {
-    id: 'liq-moringa-churna',
-    name: 'Moringa & Triphala Churna',
-    cartName: 'Moringa & Triphala Churna',
-    moq: '250 kg',
-    shortDesc: 'Micro-pulverized organic botanical powders in barrier pouches.',
-    division: 'liquids',
-    botanicalName: 'Moringa oleifera & Triphala Blend',
-    standardization: '100-Mesh Micro-Pulverized · Moisture < 6%',
-    packaging: '250g / 500g Foil-Lined Standup Barrier Pouches',
-    hsCode: '1211.9099',
-    shelfLife: '24 Months',
-    certifications: ['NPOP Organic', 'WHO-GMP', 'COA Ready'],
-    imageUrl: DIVISION_IMAGES.powder,
-    imageAlt: 'TATPURUSH Moringa and Triphala Churna',
-  },
-  {
-    id: 'liq-neem-amla',
-    name: 'Neem & Amla Bulk Extracts',
-    cartName: 'Neem & Amla Bulk Extracts',
-    moq: '100 kg',
-    shortDesc: 'Standardized spray-dried extracts for contract manufacturing.',
-    division: 'liquids',
-    botanicalName: 'Azadirachta indica & Emblica officinalis',
-    standardization: 'Spray-Dried · Bitters 5% / Vitamin C & Tannins 30%',
-    packaging: '25kg HDPE-Lined Export Fiber Drums',
-    hsCode: '1302.1990',
-    shelfLife: '36 Months',
-    certifications: ['WHO-GMP', 'ISO 22000', 'MSDS & COA'],
-    imageUrl: DIVISION_IMAGES.extracts,
-    imageAlt: 'TATPURUSH Neem and Amla Bulk Extracts',
-  },
-];

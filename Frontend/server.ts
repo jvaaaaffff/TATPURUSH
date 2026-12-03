@@ -8,7 +8,8 @@ import {
   TATPURUSH_WELLNESS_PRODUCTS,
   ALL_WELLNESS_GOALS,
 } from './src/data/tatpurushProducts';
-import { LIQUIDS_AND_EXTRACTS, FormulationItem } from './src/data/catalog';
+import type { FormulationItem } from './src/data/catalog';
+import { LIQUIDS_AND_EXTRACTS } from './src/data/liquidsAndExtracts';
 import {
   EXPORT_CERTIFICATES,
   COUNTRY_EXPORT_RULES,
