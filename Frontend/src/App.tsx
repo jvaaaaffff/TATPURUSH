@@ -31,6 +31,7 @@ import { BulkMessageModal } from './components/BulkMessageModal';
 import { AddProductModal } from './components/AddProductModal';
 import { BrandLogo } from './components/BrandLogo';
 import { BrandSplashLoader } from './components/BrandSplashLoader';
+import { BrandLoadingIndicator } from './components/BrandLoadingIndicator';
 import { CartToast, ToastNotice } from './components/CartToast';
 import { TrustIndicators } from './components/TrustIndicators';
 import {
@@ -131,19 +132,29 @@ function loadStoredProducts(): FormulationItem[] {
   }
 }
 
-function PageLoadingFallback() {
+function PageLoadingFallback({
+  customLogoUrl,
+}: {
+  customLogoUrl: string | null;
+}) {
   return (
     <div
-      role="status"
-      aria-label="Loading page"
-      className="max-w-[1440px] mx-auto px-gutter-lg py-24 flex items-center justify-center"
+      aria-busy="true"
+      className="max-w-[1440px] mx-auto min-h-72 px-gutter-lg py-24 flex items-center justify-center"
     >
-      <div className="w-8 h-8 rounded-full border-2 border-light-outline-variant border-t-light-primary animate-spin" />
+      <BrandLoadingIndicator
+        label="Loading page"
+        customLogoUrl={customLogoUrl}
+      />
     </div>
   );
 }
 
-function DeferredGlobalTradeAnimation() {
+function DeferredGlobalTradeAnimation({
+  customLogoUrl,
+}: {
+  customLogoUrl: string | null;
+}) {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -171,11 +182,16 @@ function DeferredGlobalTradeAnimation() {
           fallback={
             <div
               aria-busy="true"
-              className="min-h-[400px] sm:min-h-[420px] lg:min-h-[calc(100svh-88px)] bg-[#F5F9FB]"
-            />
+              className="min-h-[400px] sm:min-h-[420px] lg:min-h-[calc(100svh-88px)] bg-[#F5F9FB] flex items-center justify-center"
+            >
+              <BrandLoadingIndicator
+                label="Loading export animation"
+                customLogoUrl={customLogoUrl}
+              />
+            </div>
           }
         >
-          <GlobalTradeAnimation />
+          <GlobalTradeAnimation customLogoUrl={customLogoUrl} />
         </Suspense>
       ) : (
         <div
@@ -589,7 +605,9 @@ export default function App() {
 
       {/* Active Page Router */}
       <main id="main-content" className="flex-1">
-        <Suspense fallback={<PageLoadingFallback />}>
+        <Suspense
+          fallback={<PageLoadingFallback customLogoUrl={customLogoUrl} />}
+        >
           {activePage === 'product-detail' && activeProduct ? (
             <ProductDetailPage
               product={activeProduct}
@@ -1030,7 +1048,7 @@ export default function App() {
 
       {/* Editorial Multi-Page Footer with Compact Trust Indicators Strip */}
       <footer className="bg-brand-blue border-t border-brand-blue-deep/20">
-        <DeferredGlobalTradeAnimation />
+        <DeferredGlobalTradeAnimation customLogoUrl={customLogoUrl} />
         <TrustIndicators variant="compact" />
 
         <div className="max-w-[1440px] w-full mx-auto px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
@@ -1179,6 +1197,7 @@ export default function App() {
         onUpdateBatches={handleUpdateBatches}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+        customLogoUrl={customLogoUrl}
       />
 
       <SpecModal
@@ -1191,6 +1210,7 @@ export default function App() {
         isOpen={isMessageOpen}
         initialSubject={messagePrefill}
         onClose={() => setIsMessageOpen(false)}
+        customLogoUrl={customLogoUrl}
       />
 
       <AddProductModal

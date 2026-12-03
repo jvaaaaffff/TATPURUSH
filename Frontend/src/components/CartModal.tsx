@@ -1,6 +1,7 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { X, Plus, Minus, Trash2, CheckCircle2 } from 'lucide-react';
 import { submitExportQuote } from '../services/tatpurushApi';
+import { BrandLoadingIndicator } from './BrandLoadingIndicator';
 
 export interface CartEntry {
   id: string;
@@ -16,6 +17,7 @@ interface CartModalProps {
   onUpdateBatches: (id: string, delta: number) => void;
   onRemoveItem: (id: string) => void;
   onClearCart: () => void;
+  customLogoUrl?: string | null;
 }
 
 export function CartModal({
@@ -25,6 +27,7 @@ export function CartModal({
   onUpdateBatches,
   onRemoveItem,
   onClearCart,
+  customLogoUrl,
 }: CartModalProps) {
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
@@ -280,6 +283,14 @@ export function CartModal({
                 </p>
               )}
 
+              {isSubmitting && (
+                <BrandLoadingIndicator
+                  label="Sending export quotation request"
+                  customLogoUrl={customLogoUrl}
+                  size="sm"
+                  className="py-2"
+                />
+              )}
               <button
                 type="submit"
                 disabled={isSubmitting}

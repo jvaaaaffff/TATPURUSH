@@ -1,17 +1,20 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { X, CheckCircle2, Send } from 'lucide-react';
 import { submitBulkInquiry } from '../services/tatpurushApi';
+import { BrandLoadingIndicator } from './BrandLoadingIndicator';
 
 interface BulkMessageModalProps {
   isOpen: boolean;
   initialSubject?: string;
   onClose: () => void;
+  customLogoUrl?: string | null;
 }
 
 export function BulkMessageModal({
   isOpen,
   initialSubject = '',
   onClose,
+  customLogoUrl,
 }: BulkMessageModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -258,6 +261,14 @@ export function BulkMessageModal({
               </p>
             )}
 
+            {isSubmitting && (
+              <BrandLoadingIndicator
+                label="Sending bulk order inquiry"
+                customLogoUrl={customLogoUrl}
+                size="sm"
+                className="py-2"
+              />
+            )}
             <button
               type="submit"
               disabled={isSubmitting}

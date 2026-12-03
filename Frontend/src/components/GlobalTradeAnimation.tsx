@@ -5,6 +5,7 @@ import { geoEquirectangular, geoInterpolate, geoPath } from 'd3-geo';
 import { feature as topoFeature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import worldAtlasUrl from 'world-atlas/countries-50m.json?url';
+import { BrandLoadingIndicator } from './BrandLoadingIndicator';
 
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 400;
@@ -105,7 +106,11 @@ function toScenePoint(point: MapPoint, z: number) {
   );
 }
 
-export function GlobalTradeAnimation() {
+export function GlobalTradeAnimation({
+  customLogoUrl,
+}: {
+  customLogoUrl?: string | null;
+}) {
   const mapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [mapData, setMapData] = useState<TradeMapData | null>(null);
@@ -351,8 +356,9 @@ export function GlobalTradeAnimation() {
         <div className="grid items-start gap-4 sm:gap-5 lg:w-full lg:grid-cols-1">
           <div
             ref={mapRef}
-            role="img"
-            aria-label={`Flat Plate Carree world map with animated export routes from India to ${EXPORT_MARKETS.length} global markets.`}
+            role="region"
+            aria-label={`Export route map with ${EXPORT_MARKETS.length} global markets`}
+            aria-busy={!mapData && !mapError}
             className="relative min-w-0 w-full aspect-[5/2] overflow-hidden rounded-3xl border border-[#DCE8EE] bg-[radial-gradient(ellipse_at_50%_45%,#FFFFFF_0%,#F2F9FC_64%,#E8F3F8_100%)] shadow-sm"
           >
             <svg
@@ -428,6 +434,15 @@ export function GlobalTradeAnimation() {
               >
                 {mapError}
               </p>
+            )}
+            {!mapData && !mapError && (
+              <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/70">
+                <BrandLoadingIndicator
+                  label="Loading export map"
+                  customLogoUrl={customLogoUrl}
+                  size="sm"
+                />
+              </div>
             )}
           </div>
         </div>
