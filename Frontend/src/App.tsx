@@ -39,7 +39,10 @@ import {
   IsoCertifiedLogo,
   AyushPremiumLogo,
 } from './components/CertificationLogos';
-import { createCustomProductApi } from './services/tatpurushApi';
+import {
+  createCustomProductApi,
+  getCustomProductsApi,
+} from './services/tatpurushApi';
 
 // Code-split secondary pages for optimal Lighthouse Performance (minimal initial JS bundle)
 const ProductsPage = lazy(() =>
@@ -243,6 +246,43 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    void getCustomProductsApi()
+      .then((serverProducts) => {
+        if (!active) return;
+        setCustomProducts((localProducts) => {
+          const productsById = new Map(
+            serverProducts.map((product) => [product.id, product])
+          );
+          for (const product of localProducts) {
+            if (!productsById.has(product.id)) {
+              productsById.set(product.id, product);
+            }
+          }
+          const mergedProducts = Array.from(productsById.values());
+          try {
+            localStorage.setItem(
+              STORAGE_PRODUCTS_KEY,
+              JSON.stringify(mergedProducts)
+            );
+          } catch {
+            // The server catalog remains available if browser storage is full.
+          }
+          return mergedProducts;
+        });
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          console.error('Unable to load shared custom products.', error);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Keep document.title dynamically synced for SEO & Accessibility
   useEffect(() => {
     if (activePage === 'product-detail' && selectedProductId) {
@@ -299,24 +339,34 @@ export default function App() {
     }
   };
 
-  const handleAddCustomProduct = async (product: FormulationItem) => {
-    const serverProduct = await createCustomProductApi({
-      name: product.name,
-      cartName: product.cartName,
-      moq: product.moq,
-      shortDesc: product.shortDesc,
-      division: product.division,
-      botanicalName: product.botanicalName,
-      standardization: product.standardization,
-      packaging: product.packaging,
-      hsCode: product.hsCode,
-      shelfLife: product.shelfLife,
-      certifications: product.certifications,
-      imageUrl: product.imageUrl,
-      imageAlt: product.imageAlt,
-    });
+  const handleAddCustomProduct = async (
+    product: FormulationItem,
+    adminApiKey: string
+  ) => {
+    let saved = product;
+    let persistenceMessage = `Saved in this browser only · MOQ ${product.moq}`;
+    try {
+      saved = await createCustomProductApi({
+        name: product.name,
+        cartName: product.cartName,
+        moq: product.moq,
+        shortDesc: product.shortDesc,
+        division: product.division,
+        botanicalName: product.botanicalName,
+        standardization: product.standardization,
+        packaging: product.packaging,
+        hsCode: product.hsCode,
+        shelfLife: product.shelfLife,
+        certifications: product.certifications,
+        imageUrl: product.imageUrl,
+        imageAlt: product.imageAlt,
+      }, adminApiKey);
+      persistenceMessage = `Saved to the shared catalogue · MOQ ${saved.moq}`;
+    } catch (error) {
+      console.error('Unable to persist the custom product in the backend.', error);
+      persistenceMessage = 'Saved in this browser only · backend sync failed';
+    }
 
-    const saved = serverProduct || product;
     setCustomProducts((prev) => {
       const next = [...prev, saved];
       try {
@@ -328,7 +378,7 @@ export default function App() {
     });
     showToast(
       `Added "${saved.name}" to Catalogue`,
-      `MOQ ${saved.moq} · Live in Products`
+      persistenceMessage
     );
   };
 

@@ -5,7 +5,7 @@ import { FormulationItem } from '../data/catalog';
 interface AddProductModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onAddProduct: (product: FormulationItem) => void;
+  onAddProduct: (product: FormulationItem, adminApiKey: string) => void;
 }
 
 export function AddProductModal({
@@ -22,6 +22,7 @@ export function AddProductModal({
   const [packaging, setPackaging] = useState('60 Units · Export HDPE Bottle');
   const [shortDesc, setShortDesc] = useState('');
   const [imageDataUrl, setImageDataUrl] = useState<string>('');
+  const [adminApiKey, setAdminApiKey] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -73,12 +74,18 @@ export function AddProductModal({
       imageAlt: name.trim(),
     };
 
-    onAddProduct(newItem);
+    if (!adminApiKey.trim()) {
+      setError('Enter the catalogue administrator key to save this product to the shared catalogue.');
+      return;
+    }
+
+    onAddProduct(newItem, adminApiKey.trim());
     setName('');
     setBotanicalName('');
     setStandardization('');
     setShortDesc('');
     setImageDataUrl('');
+    setAdminApiKey('');
     onClose();
   };
 
@@ -116,6 +123,27 @@ export function AddProductModal({
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
+          <div>
+            <label
+              htmlFor="prod-admin-key"
+              className="block font-label text-label-md text-light-on-surface mb-1"
+            >
+              Catalogue Administrator Key *
+            </label>
+            <input
+              id="prod-admin-key"
+              type="password"
+              autoComplete="off"
+              required
+              value={adminApiKey}
+              onChange={(e) => setAdminApiKey(e.target.value)}
+              placeholder="Enter the private key configured on the backend"
+              className="w-full px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md focus:outline-none focus:border-light-primary"
+            />
+            <p className="mt-1 font-body text-body-sm text-light-on-surface-variant">
+              This key is sent securely to the backend and is not saved in this browser.
+            </p>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label
@@ -269,7 +297,7 @@ export function AddProductModal({
                 <span>{imageDataUrl ? 'Image Attached' : 'Optional Photo'}</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp"
                   onChange={handleImageChange}
                   className="hidden"
                 />

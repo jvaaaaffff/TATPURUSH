@@ -24,6 +24,7 @@ export function BulkMessageModal({
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [sentTicket, setSentTicket] = useState<string | null>(null);
+  const [notificationSent, setNotificationSent] = useState<boolean | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export function BulkMessageModal({
 
   const handleClose = () => {
     setSentTicket(null);
+    setNotificationSent(undefined);
     setError(null);
     onClose();
   };
@@ -74,6 +76,7 @@ export function BulkMessageModal({
         message: message.trim(),
       });
       setSentTicket(result.ticketId);
+      setNotificationSent(result.notificationSent);
     } catch (err) {
       setError(
         err instanceof Error
@@ -92,6 +95,7 @@ export function BulkMessageModal({
     setCountry('');
     setMessage('');
     setSentTicket(null);
+    setNotificationSent(undefined);
     setError(null);
     onClose();
   };
@@ -131,18 +135,30 @@ export function BulkMessageModal({
 
         {sentTicket ? (
           <div className="flex flex-col gap-gutter-md py-gutter-xs">
-            <div className="p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-start gap-gutter-sm">
+            <div
+              className={`p-gutter-md rounded-lg flex items-start gap-gutter-sm ${
+                notificationSent === false
+                  ? 'bg-light-error-container/40 text-light-error'
+                  : 'bg-light-secondary-container text-light-on-secondary-container'
+              }`}
+            >
               <CheckCircle2
-                className="w-5 h-5 shrink-0 mt-0.5 text-light-primary"
+                className={`w-5 h-5 shrink-0 mt-0.5 ${
+                  notificationSent === false ? 'text-light-error' : 'text-light-primary'
+                }`}
                 aria-hidden="true"
               />
               <div className="flex flex-col gap-1">
                 <p className="font-headline text-title-md text-light-primary">
                   Message Sent · Ticket {sentTicket}
                 </p>
-                <p className="font-body text-body-md">
-                  Thank you, {name}. Our bulk export manager has received your inquiry regarding{' '}
-                  <strong>{orderType}</strong> and will reply to {email} with MOQ tiers, COA samples, and shipping estimates within 12 business hours.
+                <p
+                  role={notificationSent === false ? 'alert' : undefined}
+                  className="font-body text-body-md"
+                >
+                  {notificationSent
+                    ? `Thank you, ${name}. Our export desk has received your ${orderType} inquiry and will reply to ${email} with MOQ details and shipping estimates.`
+                    : `Thank you, ${name}. Your inquiry is saved as ticket ${sentTicket}, but the export-desk email alert was not delivered. Please email exports@tatpurushexports.com if your request is time-sensitive.`}
                 </p>
               </div>
             </div>

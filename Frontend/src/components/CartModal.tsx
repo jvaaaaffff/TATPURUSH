@@ -36,6 +36,7 @@ export function CartModal({
   const [privateLabel, setPrivateLabel] = useState(true);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [submittedCount, setSubmittedCount] = useState<number>(0);
+  const [notificationSent, setNotificationSent] = useState<boolean | undefined>();
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -52,6 +53,7 @@ export function CartModal({
 
   const handleClose = () => {
     setSubmittedRef(null);
+    setNotificationSent(undefined);
     setFormError(null);
     onClose();
   };
@@ -83,6 +85,7 @@ export function CartModal({
       });
       setSubmittedCount(result.totalLots);
       setSubmittedRef(result.refCode);
+      setNotificationSent(result.notificationSent);
       onClearCart();
     } catch (err) {
       setFormError(
@@ -133,23 +136,33 @@ export function CartModal({
 
         {submittedRef ? (
           <div className="flex flex-col gap-gutter-md py-gutter-sm">
-            <div className="p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-start gap-gutter-sm">
+            <div
+              className={`p-gutter-md rounded-lg flex items-start gap-gutter-sm ${
+                notificationSent === false
+                  ? 'bg-light-error-container/40 text-light-error'
+                  : 'bg-light-secondary-container text-light-on-secondary-container'
+              }`}
+            >
               <CheckCircle2
-                className="w-5 h-5 shrink-0 mt-0.5 text-light-primary"
+                className={`w-5 h-5 shrink-0 mt-0.5 ${
+                  notificationSent === false ? 'text-light-error' : 'text-light-primary'
+                }`}
                 aria-hidden="true"
               />
               <div className="flex flex-col gap-1">
                 <p className="font-headline text-title-md text-light-primary">
                   Quotation Request Received · Ref {submittedRef}
                 </p>
-                <p className="font-body text-body-md">
-                  Thank you, {company}. Your export quotation request
-                  {submittedCount > 0
-                    ? ` (${submittedCount} MOQ ${submittedCount === 1 ? 'lot' : 'lots'} · ${incoterm})`
-                    : ` (${incoterm})`}
-                  {' '}for {country} has been logged. Our export desk will send formal proforma pricing and NABL COA files to {email} within 24 hours.
+                <p
+                  role={notificationSent === false ? 'alert' : undefined}
+                  className="font-body text-body-md"
+                >
+                  {notificationSent
+                    ? `Thank you, ${company}. Your export quotation request (${submittedCount} MOQ ${submittedCount === 1 ? 'lot' : 'lots'} · ${incoterm}) for ${country} was sent to our export desk. We’ll reply to ${email} within 24 hours.`
+                    : `Thank you, ${company}. Your request has been saved with reference ${submittedRef}, but the export-desk email alert was not delivered. Please email exports@tatpurushexports.com if your request is time-sensitive.`}
                 </p>
               </div>
+
             </div>
             <button
               type="button"
