@@ -1,0 +1,9 @@
+# TATPURUSH
+
+> Indian manufacturer and exporter of Ayurvedic wellness products and botanical formulations.
+
+## Website
+
+- [Homepage](/): Company overview and global export information.
+- [Product catalogue](/#products): Ayurvedic wellness products and export bestsellers.
+- [Certificates and export guide](/#certificates): Quality certifications and country information.

@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatpurush Exports — Visual Lookbook &amp; Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0dd261b5350ac774===../../design-systems/tatpurush-export/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#9B4500',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE5',
+        'on-accent-container': '#532200',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#86AF99',
+        'light-secondary': '#526259',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E7DB',
+        'light-on-secondary-container': '#101E17',
+        'light-tertiary': '#431A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#652A00',
+        'light-on-tertiary-container': '#F98740',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#B9CBBF',
+        'dark-on-secondary': '#25342C',
+        'dark-secondary-container': '#3D4D44',
+        'dark-on-secondary-container': '#ABBCB1',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#652A00',
+        'dark-on-tertiary-container': '#F98740',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Rubik"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['50px', { lineHeight: '56px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['38px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-lift': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Rubik:wght@400;500&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-float { animation: floatUp 0.55s cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent-container selection:text-on-accent-container pb-20">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimalist Top Header -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">spa</span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">TATPURUSH EXPORTS</span>
+        </a>
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#division-tablets" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Tablets</a>
+          <a href="#division-capsules" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Capsules</a>
+          <a href="#division-liquids" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Syrups &amp; Extracts</a>
+        </nav>
+        <button type="button" onclick="openCartModal()" class="px-gutter-md py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors">
+          Request Export Quote
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- 50/50 Full-Bleed Split Hero with Floating Featured SKU -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 border-b border-light-outline-variant">
+        <div class="bg-light-surface-container-low px-gutter-lg lg:px-16 py-section flex flex-col justify-center gap-gutter-lg anim-float">
+          <span class="font-mono text-mono-sm text-accent uppercase tracking-wider">Global Ayurvedic Lookbook · 2026</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-primary text-balance">
+            Botanical Purity, Styled for International Shelves.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Curated WHO-GMP tablets, vegetarian HPMC capsules, amber-glass syrups, and bulk herbal extracts ready for private-label branding and container dispatch.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#division-tablets" class="px-gutter-xl py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Browse Showcase</a>
+            <button type="button" onclick="addToCart(&#39;Pure Shilajit 500mg (Featured)&#39;, &#39;500 Bottles&#39;, this)" class="px-gutter-lg py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90">Add Featured SKU</button>
+          </div>
+        </div>
+
+        <div class="relative min-h-[420px] lg:min-h-[540px] bg-light-primary-container overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBInz5chcaj5lEOmtmdGyTgeEc4IAxy1561FPpe8Slxp0sPQy0hcZ2NnVMwgwiff7oSpNhIGgmKTObnTva-EX6q4uqO9zE4Z4cot0jtQnluARerwZ2Kl8m8WjhdKo7qMLBfHPVjm4Davn307GBwjQO_nBJ4K9IHpdU4JS7iOzRqusg28ThREsu_em0hmnuzVHbf0UiHqpBKHrZOsp5MXsJJ_P0lVlfGAcZMHpw2Xfslodx7Gdw" alt="Tatpurush Export Formulations Showcase" class="w-full h-full object-cover" data-stitch-original-src="3f58877ebb7d78ef===../../images/herbal_hero.jpg">
+          <div class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg sm:right-auto sm:w-80 bg-light-surface-container-lowest/95 backdrop-blur p-gutter-md rounded-xl border border-light-outline-variant shadow-lg flex items-center justify-between gap-gutter-md">
+            <div>
+              <span class="font-mono text-mono-sm text-accent uppercase">Export Bestseller</span>
+              <h2 class="font-headline text-title-md text-light-primary">Pure Shilajit 500mg</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Fulvic Acid 20% · MOQ 500 Bottles</p>
+            </div>
+            <button type="button" onclick="addToCart(&#39;Pure Shilajit 500mg&#39;, &#39;500 Bottles&#39;, this)" class="shrink-0 w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container" aria-label="Add Pure Shilajit to Inquiry Cart">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase 01: Image Left + 2x2 Tablets Grid Right -->
+      <section id="division-tablets" class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="rounded-2xl overflow-hidden border border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0A9GHlou0vRLNYO7bGe16WwxLR5ucvB_ITxyB7gpe73eVi1lBQex8Qg-ncmhujVPAfjV9SN7ukshG6iECWPBPC-RlNfG7F-IaVt2QgCTLilPVgO7fM34CGduqIs7znpzZ1wU3RjjlZPOFasJwUAdPaBwWPDGlzAfPBh1PpENkbDyxPWjo6GfDG4eKxQbzPGSoCS_IXxncxiAqSK7riUqtrZeBunQYr2aKRJnHCqLWMIw7SuWDp-qYC3U" alt="Ayurvedic Tablets Division" class="w-full h-80 object-cover" data-stitch-original-src="0174b17fb4e0e667===../../images/ayurvedic_tablets.jpg">
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-mono text-mono-sm text-accent uppercase">Division 01 · HS 3004.9011</span>
+              <h2 class="font-headline text-headline-lg text-light-primary">Classical &amp; Standardized Tablets</h2>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Film-coated or uncoated compressed tablets supplied in HDPE bottles or export alu-alu blister strips.</p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Ashwagandha 500mg</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Stress &amp; vitality · 60 tablets per bottle</p>
+            </div>
+            <button type="button" onclick="addToCart(&#39;Ashwagandha 500mg Tablets&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+          </article>
+
+          <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary">MOQ: 1,000 Packs</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Triphala 750mg</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Digestive care · 10x10 blister box</p>
+            </div>
+            <button type="button" onclick="addToCart(&#39;Triphala 750mg Tablets&#39;, &#39;1,000 Packs&#39;, this)" class="w-full py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+          </article>
+
+          <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Giloy &amp; Tulsi</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Immunity defense · 60 tablets per bottle</p>
+            </div>
+            <button type="button" onclick="addToCart(&#39;Giloy &amp; Tulsi Tablets&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+          </article>
+
+          <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Arjuna Bark 500mg</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1">Cardio wellness · 60 tablets per bottle</p>
+            </div>
+            <button type="button" onclick="addToCart(&#39;Arjuna Bark 500mg Tablets&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Showcase 02: 2x2 Capsules Grid Left + Image Right -->
+      <section id="division-capsules" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Curcumin 95% + Piperine</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Joint &amp; inflammation · 60 veg caps</p>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Curcumin 95% + Piperine Capsules&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Add to Inquiry Cart</button>
+            </article>
+
+            <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Brahmi &amp; Bacopa</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Memory &amp; focus · 60 veg caps</p>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Brahmi &amp; Bacopa Capsules&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Add to Inquiry Cart</button>
+            </article>
+
+            <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1">LivCare Kutki Detox</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Liver wellness · 60 veg caps</p>
+              </div>
+              <button type="button" onclick="addToCart(&#39;LivCare Kutki Detox Capsules&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Add to Inquiry Cart</button>
+            </article>
+
+            <article class="p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 500 Bottles</span>
+                <h3 class="font-headline text-title-lg text-light-on-surface mt-1">Pure Shilajit 500mg</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Fulvic acid 20% · 60 veg caps</p>
+              </div>
+              <button type="button" onclick="addToCart(&#39;Pure Shilajit 500mg Capsules&#39;, &#39;500 Bottles&#39;, this)" class="w-full py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Add to Inquiry Cart</button>
+            </article>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col gap-gutter-md">
+            <div class="rounded-2xl overflow-hidden border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJv08ENMV_BLnhsFGUMZWiTIjKz1ktpROsX1XrE3D_fCqoOgd5-6wYe9sRv99oaZLew00q_XHdAI6TO0hL0NOvdS3TL2gZVULotiuCPDdpb68O70dBXNtK1Df70FRF-GstevIt4k6fNxFPtOmgssnosP4XhTrlmv19K7hYTKbHXaS9IY3l4rlXiP9p_6nTJpL6UG92zfq1U7AfJryn1K7iLGnvsgJ6VF0qsGwUoF7SQvhFbubgQ9P34-NbzQ" alt="Vegetarian HPMC Capsules" class="w-full h-80 object-cover" data-stitch-original-src="0dd45eaf430b54a4===../../images/ayurvedic_capsules.jpg">
+            </div>
+            <div>
+              <span class="font-mono text-mono-sm text-accent uppercase">Division 02 · 100% HPMC Plant Shells</span>
+              <h2 class="font-headline text-headline-lg text-light-primary">Vegetarian Herbal Capsules</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant">High-potency standardized extracts encapsulated in vegan HPMC shells for global retail and practitioner brands.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase 03: Syrups, Churnas & Bulk Extracts (3-Card Visual Strip) -->
+      <section id="division-liquids" class="max-w-7xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-accent uppercase">Division 03</span>
+            <h2 class="font-headline text-headline-lg text-light-primary">Syrups, Churnas &amp; Bulk Botanical Extracts</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">Retail Bottles · 25kg Fiber Drums</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAadEy-2MlpaTIXBWS4yi4a2_CjPoQBc1gzab1FlwHIR3xnUncarbtpSLhnWDRzz2tiniWJh9CfR6f1m2UVtiZzPz0oWr1SS5fi2dt9NYna_Yp7Ke7kOQJD6EQtfySS88E89xbVLiw-E97WRkQwQ80T45jvUMguefqIMetMbXLnENsspWY3Dge7Zx2AZX7imXOhE9gzUUdpN3pj0Au_mGL8iF1Sb-nmdq2aeZMFROcshzH05Z_xVQIaPg" alt="Tulsi and Ginger Herbal Syrup" class="w-full h-52 object-cover border-b border-light-outline-variant" data-stitch-original-src="3b8a26b897f04891===../../images/ayurvedic_syrup.jpg">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 1,000 Bottles · 200ml</span>
+                <h3 class="font-headline text-title-lg text-light-primary">Tulsi &amp; Ginger Herbal Syrup</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Sugar-free respiratory tonic in amber PET with measuring cap.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="addToCart(&#39;Tulsi &amp; Ginger Herbal Syrup&#39;, &#39;1,000 Bottles&#39;, this)" class="w-full py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKCyLr0z3siwPecYVmtiwrj0d9AFuA0sPicOeUBaR0DL8E4MIeCwltc3C2eTt-Pmho32VCgAWqnAIfa89RDWbNrpBWGMtc0h_9Rli7Mqd8J1ihXXC-4Du3_vYOKpSAKhbHF1q1mSi0lLGoJ18XonhbXLSwLwzW-9uJOYlSGmna0jLP8IroaMUUl4IIq5vtG2UMY9P29uACx5-x0jGMK95SLQhXxj3FCwpGhgZTumYZxNSorkk0ky_CkA" alt="Moringa and Triphala Churna" class="w-full h-52 object-cover border-b border-light-outline-variant" data-stitch-original-src="d8b8c509930b1e2d===../../images/ayurvedic_powder.jpg">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 250 kg · Standup Pouches</span>
+                <h3 class="font-headline text-title-lg text-light-primary">Moringa &amp; Triphala Churna</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Micro-pulverized organic botanical powders in barrier pouches.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="addToCart(&#39;Moringa &amp; Triphala Churna&#39;, &#39;250 kg&#39;, this)" class="w-full py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzl0QI7-nNm8opGFDqnOOuitJYX0PA3iYkljEU7lUqNt-vzRMtHw9fH4vzaY2b_273TQqNUXcRe8wHd7uTnAlEiqwafqaww8AF2_w5M6QzUmcHf3jM82mjRb2O5hYldoR27JbNQsZlVKm-MHq2bGxROIWyL6OieT2BRtEF8EKIh2jpAtsDFj9Bo9R0b_n0DctCu8pG_KGeW8N4hZfCh4V4q95WugB552wHZhN7jGLSW8joy78N4mtyfX_7" alt="Neem and Amla Bulk Extracts" class="w-full h-52 object-cover border-b border-light-outline-variant" data-stitch-original-src="73e908f2d09579b8===../../images/wellness_extracts.jpg">
+              <div class="p-gutter-md flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary">MOQ: 100 kg · 25kg Drums</span>
+                <h3 class="font-headline text-title-lg text-light-primary">Neem &amp; Amla Bulk Extracts</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Standardized spray-dried extracts for contract manufacturing.</p>
+              </div>
+            </div>
+            <div class="p-gutter-md pt-0">
+              <button type="button" onclick="addToCart(&#39;Neem &amp; Amla Bulk Extracts&#39;, &#39;100 kg&#39;, this)" class="w-full py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">Add to Inquiry Cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Export Inquiry Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-light-primary text-light-on-primary border-t border-light-outline">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-inverse-primary" aria-hidden="true">shopping_bag</span>
+          <span class="font-label text-label-lg">Export Inquiry Cart:</span>
+          <span id="cart-count" class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">0</span>
+          <span class="hidden sm:inline font-body text-body-sm text-light-inverse-primary">items ready for FOB / CIF quotation</span>
+        </div>
+        <button type="button" onclick="openCartModal()" class="px-gutter-lg py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-90">
+          Review &amp; Request Quote
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Inquiry Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/50 p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-lg w-full p-gutter-lg shadow-xl flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h2 id="cart-modal-title" class="font-headline text-headline-sm text-light-primary">Export Inquiry Cart</h2>
+        <button type="button" onclick="closeCartModal()" class="p-1 rounded-full hover:bg-light-surface-container text-light-on-surface-variant" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cart-items" class="flex flex-col gap-gutter-sm"></div>
+      <form onsubmit="submitInquiry(event)" class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+        <input type="text" required placeholder="Company / Distributor Name" class="w-full rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md">
+        <input type="email" required placeholder="Business Email" class="w-full rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md">
+        <input type="text" required placeholder="Destination Country" class="w-full rounded-lg border-light-outline-variant bg-light-surface font-body text-body-md">
+        <button type="submit" class="w-full py-3 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-90">Send Export Inquiry</button>
+      </form>
+      <div id="quote-success" class="hidden p-gutter-md rounded-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-md">
+        Thank you! Your export inquiry has been received. Our team will respond with proforma pricing and COA files within 24 hours.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = [];
+    function addToCart(name, moq, btn) {
+      cart.push({ name, moq });
+      document.getElementById('cart-count').textContent = cart.length;
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.textContent = 'Added to Cart';
+        setTimeout(() => { btn.innerHTML = orig; }, 900);
+      }
+    }
+    function openCartModal() {
+      const box = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        box.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">No products added yet. Click any formulation to add its MOQ to your inquiry.</p>';
+      } else {
+        box.innerHTML = cart.map((item, i) => `
+          <div class="flex items-center justify-between p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface">${item.name}</p>
+              <p class="font-mono text-mono-sm text-light-secondary">MOQ: ${item.moq}</p>
+            </div>
+            <button type="button" onclick="removeItem(${i})" class="text-light-error font-label text-label-sm">Remove</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('quote-success').classList.add('hidden');
+      const m = document.getElementById('cart-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function removeItem(i) {
+      cart.splice(i, 1);
+      document.getElementById('cart-count').textContent = cart.length;
+      openCartModal();
+    }
+    function closeCartModal() {
+      const m = document.getElementById('cart-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function submitInquiry(e) {
+      e.preventDefault();
+      document.getElementById('quote-success').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
